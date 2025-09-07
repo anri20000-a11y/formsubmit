@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anri Erikanov - Classical Guitarist | Researcher | Teacher</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles for a bold, artistic theme */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #1a1a1a;
+            color: #e8e8e8; /* Soft off-white for text */
+            font-weight: 300;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+        }
+        .lato-heading {
+            font-family: 'Lato', sans-serif;
+        }
+        .accent-gold {
+            /* This class is no longer used, but kept for potential future use */
+            color: #ffffff;
+        }
+        /* Style for the active navigation link */
+        .nav-link {
+            font-family: 'Lato', sans-serif; /* Ensuring nav uses Lato */
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -4px;
+            left: 50%;
+            background-color: #ffffff;
+            transition: all 0.3s ease-in-out;
+        }
+        .nav-link:hover:after, .nav-link.active:after {
+            width: 100%;
+            left: 0;
+        }
+        .nav-link.active {
+            color: #ffffff;
+        }
+        .btn-primary, .btn-secondary {
+            font-family: 'Lato', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 700;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        /* Restored iridescent light sweep animation with random colors */
+        .btn-primary::before, .btn-secondary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 150%;
+            height: 100%;
+            background: linear-gradient(110deg, transparent 20%, var(--glow-color1, rgba(188, 108, 255, 0.5)) 45%, var(--glow-color2, rgba(108, 222, 255, 0.5)) 55%, transparent 80%);
+            transform: translateX(-100%);
+            transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            z-index: -1;
+        }
+        .btn-primary:hover::before, .btn-secondary:hover::before {
+            transform: translateX(100%);
+        }
+        .btn-primary {
+            background-color: #ffffff;
+            color: #000000;
+            transition: all 0.3s ease;
+            transform: scale(1);
+        }
+        .btn-primary:hover {
+            background-color: #d1d5db;
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .btn-secondary {
+            border-color: #ffffff;
+            color: #ffffff;
+            transition: all 0.3s ease;
+            transform: scale(1);
+        }
+        .btn-secondary:hover {
+            background-color: #ffffff;
+            color: #000000;
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        /* Hero Section styles */
+        #home-hero {
+            height: 100vh;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(26,26,26,1), rgba(26,26,26,0.1));
+        }
+        .hero-content {
+            position: relative;
+            z-index: 10;
+        }
+        section {
+            padding-top: 6rem;
+            padding-bottom: 6rem;
+            border-bottom: 1px solid #333;
+        }
+        section:last-of-type {
+            border-bottom: none;
+        }
+         /* Animation for page sections */
+        .page-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .page-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .logo-dark-mode {
+            filter: brightness(0) invert(1);
+        }
+        .form-input {
+            background-color: rgba(0,0,0,0.2);
+            border: 1px solid #444;
+            color: #e8e8e8;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #ffffff;
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+        }
+        /* Custom animation for scroll indicator */
+        @keyframes gentleBounce {
+          0%, 100% {
+            transform: translateY(0);
+            opacity: 0.8;
+          }
+          50% {
+            transform: translateY(-15px);
+            opacity: 1;
+          }
+        }
+        .scroll-indicator {
+            animation: gentleBounce 2s infinite;
+        }
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigation -->
+    <header class="bg-black/50 backdrop-blur-lg border-b border-gray-800/50 sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="block" data-nav="home">
+                <svg xmlns="http://www.w3.org/2000/svg" version="1.0" width="59.4000000pt" height="40.000000pt" viewBox="0 0 954.000000 642.000000" preserveAspectRatio="xMidYMid meet" class="h-10 w-auto logo-dark-mode">
+                    <metadata fill="#ffffff">
+                    Created by potrace 1.10, written by Peter Selinger 2001-2011
+                    </metadata>
+                    <g transform="translate(0.000000,642.000000) scale(0.100000,-0.100000)" fill="#ffffff" stroke="none">
+                    <path d="M6310 5496 c-176 -94 -177 -95 -150 -162 20 -46 6 -82 -38 -102 -33 -15 -80 -17 -452 -14 -570 5 -799 -11 -1110 -74 -466 -94 -941 -311 -1321 -603 -267 -204 -561 -507 -785 -806 -94 -125 -239 -335 -290 -418 -16 -27 -34 -56 -39 -65 -6 -9 -22 -35 -36 -57 -14 -22 -29 -47 -32 -55 -4 -8 -17 -31 -28 -50 -12 -19 -32 -55 -46 -80 -13 -25 -34 -61 -45 -80 -11 -19 -71 -134 -132 -255 -102 -203 -154 -310 -266 -550 -115 -246 -183 -380 -224 -442 -111 -168 -241 -285 -399 -361 -99 -47 -175 -68 -327 -90 l-115 -17 -3 -95 c-2 -52 0 -110 3 -127 l6 -33 1174 0 1175 0 5 22 c3 13 5 70 3 128 l-3 105 -85 7 c-243 19 -367 40 -450 77 -92 41 -159 114 -181 196 -15 52 -5 235 16 300 9 28 22 70 29 95 8 25 22 72 32 105 85 287 253 726 340 890 l21 40 918 3 c670 1 921 -1 931 -9 12 -9 14 -98 14 -484 0 -260 -5 -530 -10 -601 -20 -247 -90 -387 -242 -486 -112 -73 -186 -92 -488 -126 l-65 -7 -3 -105 c-2 -58 0 -115 3 -127 l5 -23 1304 -2 1304 -3 26 -24 c32 -30 33 -50 1 -113 -14 -27 -25 -56 -25 -63 0 -18 161 -124 178 -117 7 2 98 132 202 287 103 156 215 319 247 363 32 44 98 138 146 209 98 143 278 403 350 504 26 37 47 71 47 77 0 11 -222 162 -250 169 -11 3 -24 -5 -36 -22 -148 -210 -393 -480 -544 -602 -356 -285 -718 -388 -1108 -313 -69 13 -174 55 -228 91 -93 63 -175 182 -213 310 -55 184 -55 189 -56 719 l0 495 1630 0 c1725 0 1674 1 1815 -45 150 -50 254 -149 311 -298 12 -32 27 -109 35 -176 8 -73 18 -123 26 -128 15 -9 229 -11 252 -2 14 6 16 89 16 838 0 634 -3 835 -12 844 -8 8 -52 12 -130 12 -141 0 -142 -1 -153 -128 -19 -230 -144 -383 -365 -445 -30 -9 -117 -23 -192 -31 -119 -14 -344 -16 -1676 -16 -1183 0 -1541 3 -1550 12 -9 9 -12 190 -12 754 0 666 2 743 16 755 12 10 71 13 252 13 198 -1 256 -4 352 -22 196 -36 246 -49 380 -97 45 -16 180 -82 254 -124 222 -126 457 -351 643 -613 31 -45 62 -78 71 -78 24 0 232 137 232 153 0 8 -27 63 -61 123 -34 60 -77 138 -97 174 -19 36 -46 82 -59 102 -13 21 -23 40 -23 42 0 2 -42 78 -93 168 -111 195 -133 234 -254 453 -28 50 -59 106 -70 125 -11 19 -39 71 -63 115 -42 78 -67 115 -79 115 -3 0 -26 -11 -51 -24z m-1901 -770 c8 -10 11 -192 9 -685 -3 -584 -5 -673 -18 -681 -9 -6 -322 -10 -798 -10 -695 0 -783 2 -789 15 -3 9 14 45 42 88 49 73 211 291 251 337 12 14 41 48 64 75 185 218 463 463 700 617 75 48 266 158 276 158 2 0 32 13 66 29 98 44 162 70 174 71 6 0 17 -6 23 -14z" fill="#ffffff"/>
+                    </g>
+                    </svg>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm uppercase tracking-wider">
+                <a href="#about" class="nav-link text-gray-300 hover:text-white" data-nav="about" data-lang-key="nav_about">About</a>
+                <a href="#media" class="nav-link text-gray-300 hover:text-white" data-nav="media" data-lang-key="nav_media">Media</a>
+                <a href="#concerts" class="nav-link text-gray-300 hover:text-white" data-nav="concerts" data-lang-key="nav_concerts">Concerts</a>
+                <a href="#teaching" class="nav-link text-gray-300 hover:text-white" data-nav="teaching" data-lang-key="nav_teaching">Teaching</a>
+                <a href="#research" class="nav-link text-gray-300 hover:text-white" data-nav="research" data-lang-key="nav_research">Research</a>
+                <a href="#projects" class="nav-link text-gray-300 hover:text-white" data-nav="projects" data-lang-key="nav_projects">Projects</a>
+                <a href="#contact" class="nav-link text-gray-300 hover:text-white" data-nav="contact" data-lang-key="nav_contact">Contact</a>
+                <div class="flex items-center space-x-2 text-sm pl-4">
+                    <button id="lang-en" class="font-semibold text-white">EN</button>
+                    <span class="text-gray-600">/</span>
+                    <button id="lang-nl" class="text-gray-400">NL</button>
+                </div>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-gray-200 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-black/80 backdrop-blur-lg">
+            <nav class="px-6 pt-2 pb-4 flex flex-col space-y-3 text-center">
+                <a href="#about" class="nav-link text-gray-300 block py-2" data-nav="about" data-lang-key="nav_about">About</a>
+                <a href="#media" class="nav-link text-gray-300 block py-2" data-nav="media" data-lang-key="nav_media">Media</a>
+                <a href="#concerts" class="nav-link text-gray-300 block py-2" data-nav="concerts" data-lang-key="nav_concerts">Concerts</a>
+                <a href="#teaching" class="nav-link text-gray-300 block py-2" data-nav="teaching" data-lang-key="nav_teaching">Teaching</a>
+                <a href="#research" class="nav-link text-gray-300 block py-2" data-nav="research" data-lang-key="nav_research">Research</a>
+                <a href="#projects" class="nav-link text-gray-300 block py-2" data-nav="projects" data-lang-key="nav_projects">Projects</a>
+                <a href="#contact" class="nav-link text-gray-300 block py-2" data-nav="contact" data-lang-key="nav_contact">Contact</a>
+                <div class="flex items-center justify-center space-x-2 text-sm pt-4 border-t border-gray-800">
+                    <button id="lang-en-mobile" class="font-semibold text-white">EN</button>
+                    <span class="text-gray-600">/</span>
+                    <button id="lang-nl-mobile" class="text-gray-400">NL</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <div id="home">
+        <!-- Hero Section -->
+        <section id="home-hero" style="background-image: url('banner beta.jpeg');" class="flex items-end justify-start text-left text-white p-8 md:p-16 pb-32 md:pb-48">
+            <div class="hero-overlay"></div>
+            <div class="hero-content page-section visible">
+                <h1 class="text-5xl md:text-7xl font-bold tracking-tight" data-lang-key="home_name">Anri Erikanov</h1>
+                <p class="mt-2 text-lg md:text-xl uppercase tracking-widest" data-lang-key="home_subtitle">Classical Guitarist | Researcher | Teacher</p>
+                <div class="mt-8 flex flex-col sm:flex-row items-start gap-4">
+                    <a href="#contact" data-nav="contact" class="px-8 py-3 rounded-full font-semibold btn-primary text-base" data-lang-key="home_btn_concerts">Book a Concert</a>
+                    <a href="#teaching" data-nav="teaching" class="px-8 py-3 rounded-full font-semibold border-2 border-white text-white hover:bg-white hover:text-black transition-colors" data-lang-key="home_btn_lessons">Request a Lesson</a>
+                </div>
+            </div>
+            <!-- Scroll Down Animation -->
+            <div class="absolute bottom-20 left-1/2 -translate-x-1/2 z-10">
+                <a href="#about" data-nav="about" class="scroll-indicator block p-2">
+                    <svg class="w-10 h-10 text-white" viewBox="0 0 24 24" fill="currentColor">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M10 18a4 4 0 110-8 4 4 0 010 8zm2-5V5h1.5v8h-1.5zm1.5-8c3 .5 4 2.5 2 5.5-1.5-2-2.5-2.5-2-3z" />
+                    </svg>
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <main class="container mx-auto px-6">
+        <!-- About Section -->
+        <section id="about" class="page-section">
+            <div class="grid md:grid-cols-5 gap-12 items-center">
+                 <div class="md:col-span-2">
+                    <img src="about me.jpg" alt="Anri Erikanov portrait" class="rounded-lg shadow-2xl w-full h-auto object-cover">
+                </div>
+                <div class="md:col-span-3">
+                    <h2 class="text-5xl font-bold text-white" data-lang-key="about_title">About Anri</h2>
+                    <div class="mt-8 prose prose-lg max-w-none text-gray-300/90 leading-relaxed">
+                        <p data-lang-key="about_p1">Born in Antwerp, Anri Erikanov is a classical guitarist whose artistic identity is built on the synergy between performance, research, and teaching. His repertoire is shaped by influences from around the world, performing his own transcriptions of J.S. Bach alongside the modern sounds of Ginastera and the Armenian folk music of Komitas.</p>
+                        <p data-lang-key="about_p2">In 2024, his talent was recognized with the 'Oranjebeurs', a prize awarded by the Dutch Consulate. He has given solo and chamber music concerts at renowned venues such as Amuz, DE SINGEL, and the Liszt Academy. His performances are celebrated for their virtuosity, thematic coherence, and stylistic versatility, always grounded in a solid research foundation.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Philosophy Section -->
+        <section id="philosophy" class="page-section bg-black/20">
+            <div class="max-w-4xl mx-auto text-center">
+                <p class="text-2xl text-gray-300/90 leading-relaxed italic" data-lang-key="philosophy_text">"My philosophy as an artist, pedagogue, and researcher is rooted in the balance between these three roles. I strongly believe in the synergy where each one reinforces the others. As an <strong>artist</strong>, my interest in a piece of music is sparked. As a <strong>researcher</strong>, I immerse myself in its history and meaning. And as a <strong>pedagogue</strong>, I enter into a dialogue, sharing this deep understanding with students and audiences alike."</p>
+            </div>
+        </section>
+
+        <!-- Media Section -->
+        <section id="media" class="page-section">
+            <div class="max-w-5xl mx-auto text-center">
+                <h2 class="text-5xl font-bold text-white" data-lang-key="media_title">Media</h2>
+                 <p class="mt-4 text-lg text-gray-400" data-lang-key="media_subtitle">Listen & Watch</p>
+                <div class="mt-12 max-w-3xl mx-auto text-left">
+                    <div class="video-container rounded-lg overflow-hidden shadow-2xl">
+                        <iframe src="https://www.youtube.com/embed/H67xnjD0LbQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <h4 class="text-xl font-semibold text-white mt-4" data-lang-key="media_video_title">A. Tansman: Cavatina Suite</h4>
+                </div>
+            </div>
+        </section>
+
+        <!-- Concerts Section -->
+        <section id="concerts" class="page-section">
+            <div class="max-w-5xl mx-auto text-center">
+                <h2 class="text-5xl font-bold text-white" data-lang-key="concerts_title">Concerts</h2>
+                <p class="mt-4 text-lg text-gray-400 max-w-3xl mx-auto" data-lang-key="concerts_intro">Experience the virtuosity, thematic coherence, and stylistic versatility of Anri Erikanov in a live setting.</p>
+
+                <div class="mt-12 text-left">
+                    <h3 class="text-3xl font-bold text-gray-200" data-lang-key="concerts_upcoming_title">Upcoming Performances</h3>
+                    <div class="mt-6 p-6 border-l-4 border-white bg-black/30 rounded-r-lg">
+                        <p class="text-gray-300" data-lang-key="concerts_upcoming_none">There are currently no upcoming events scheduled. Please check back soon!</p>
+                    </div>
+                </div>
+
+                <div class="mt-12 text-left">
+                    <h3 class="text-3xl font-bold text-gray-200" data-lang-key="concerts_past_title">Selected Past Performances</h3>
+                    <div class="mt-8 grid md:grid-cols-3 gap-8">
+                        <!-- Season 6 -->
+                        <div class="border-t-2 border-white pt-4">
+                            <h4 class="text-xl font-semibold text-white" data-lang-key="concerts_season_6_title">Season 6 (2024-2025)</h4>
+                            <ul class="mt-2 text-gray-400 space-y-1">
+                                <li data-lang-key="concerts_season_6_venue_1">Gravenhof – Stad Antwerpen</li>
+                            </ul>
+                        </div>
+                        <!-- Season 5 -->
+                        <div class="border-t-2 border-white pt-4">
+                            <h4 class="text-xl font-semibold text-white" data-lang-key="concerts_season_5_title">Season 5 (2023-2024)</h4>
+                            <ul class="mt-2 text-gray-400 space-y-1">
+                                <li data-lang-key="concerts_season_5_venue_1">Nederlands Generaal Consulaat</li>
+                                <li data-lang-key="concerts_season_5_venue_2">Permeke – Stad Antwerpen</li>
+                            </ul>
+                        </div>
+                        <!-- Season 4 -->
+                        <div class="border-t-2 border-white pt-4">
+                             <h4 class="text-xl font-semibold text-white" data-lang-key="concerts_season_4_title">Season 4 (2022-2023)</h4>
+                             <ul class="mt-2 text-gray-400 space-y-1">
+                                <li data-lang-key="concerts_season_4_venue_1">Deutsche-Armenische Musikgesellschaft</li>
+                            </ul>
+                        </div>
+                        <!-- Season 3 -->
+                        <div class="border-t-2 border-white pt-4">
+                             <h4 class="text-xl font-semibold text-white" data-lang-key="concerts_season_3_title">Season 3 (2021-2022)</h4>
+                             <ul class="mt-2 text-gray-400 space-y-1">
+                                <li data-lang-key="concerts_season_3_venue_1">Hungarian House of Music</li>
+                                <li data-lang-key="concerts_season_3_venue_2">Franz Liszt Academy</li>
+                            </ul>
+                        </div>
+                        <!-- Season 2 -->
+                        <div class="border-t-2 border-white pt-4">
+                            <h4 class="text-xl font-semibold text-white" data-lang-key="concerts_season_2_title">Season 2 (2020-2021)</h4>
+                            <ul class="mt-2 text-gray-400 space-y-1">
+                                <li data-lang-key="concerts_season_2_venue_1">deSingel, Small Hall</li>
+                                <li data-lang-key="concerts_season_2_venue_2">Academie Lier</li>
+                            </ul>
+                        </div>
+                        <!-- Season 1 -->
+                        <div class="border-t-2 border-white pt-4">
+                            <h4 class="text-xl font-semibold text-white" data-lang-key="concerts_season_1_title">Season 1 (2019-2020)</h4>
+                            <ul class="mt-2 text-gray-400 space-y-1">
+                                <li data-lang-key="concerts_season_1_venue_1">Het Paleis</li>
+                                <li data-lang-key="concerts_season_1_venue_2">AMUZ</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Teaching Section -->
+        <section id="teaching" class="page-section">
+            <div class="max-w-5xl mx-auto text-center">
+                <h2 class="text-5xl font-bold text-white" data-lang-key="teaching_title">Study With Anri</h2>
+                <p class="mt-4 text-lg text-gray-400 max-w-3xl mx-auto" data-lang-key="teaching_intro">Whether you are picking up the guitar for the first time or are an advanced musician, Anri offers personalized instruction tailored to your unique goals.</p>
+
+                <div class="mt-12 text-left max-w-3xl mx-auto">
+                    <div>
+                        <h3 class="text-3xl font-bold text-gray-200" data-lang-key="teaching_offer_title">What I Offer</h3>
+                        <ul class="mt-6 space-y-6">
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-white mr-4 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                <div>
+                                    <h4 class="font-semibold text-xl text-white lato-heading" data-lang-key="teaching_offer_1_title">Private Lessons for All Levels</h4>
+                                    <p class="text-gray-400" data-lang-key="teaching_offer_1_desc">Welcoming students from absolute beginners to advanced players seeking to refine their artistry.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-white mr-4 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                <div>
+                                    <h4 class="font-semibold text-xl text-white lato-heading" data-lang-key="teaching_offer_2_title">Conservatoire & Exam Preparation</h4>
+                                    <p class="text-gray-400" data-lang-key="teaching_offer_2_desc">Specialized coaching for students preparing for conservatoire entrance auditions and graded examinations.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                               <svg class="w-6 h-6 text-white mr-4 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                <div>
+                                    <h4 class="font-semibold text-xl text-white lato-heading" data-lang-key="teaching_offer_3_title">Flexible Lesson Formats</h4>
+                                    <p class="text-gray-400" data-lang-key="teaching_offer_3_desc">While in-person lessons in Antwerp are preferred, online lessons can be arranged.</p>
+                                </div>
+                            </li>
+                        </ul>
+                         <div class="mt-10 text-center">
+                            <a href="#contact" data-nav="contact" class="inline-block px-10 py-4 rounded-full font-semibold btn-primary" data-lang-key="teaching_cta_btn">Request Your First Lesson</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Research Section -->
+        <section id="research" class="page-section">
+             <div class="max-w-5xl mx-auto text-center">
+                <h2 class="text-5xl font-bold text-white" data-lang-key="research_title">Research</h2>
+                <p class="mt-4 text-lg text-gray-400" data-lang-key="research_intro">Anri is dedicated to musicological research that informs and enriches his artistic practice, focusing on historical performance and the art of transcription.</p>
+
+                <div class="mt-12 border-t border-gray-800 pt-12 text-left">
+                    <h3 class="text-3xl font-bold text-gray-200" data-lang-key="research_thesis_title">Master's Thesis: J.S. Bach's BWV 1004</h3>
+                    <div class="mt-6 prose max-w-none text-gray-400 prose-lg">
+                        <p data-lang-key="research_thesis_abstract_text">This master's paper presents a systematic approach to transcribing and interpreting the Violin Partita in D minor for the classical guitar. The research explores how a historically informed performance can be achieved by synthesizing the influence of French and Italian styles, the principles of musical rhetoric, and a bass-oriented understanding of the harmony.</p>
+                    </div>
+
+                    <!-- Replace '#' with a direct link to the PDF file if you host it online. -->
+                    <a href="#" class="mt-8 inline-block px-8 py-3 rounded-full font-semibold btn-secondary" data-lang-key="research_thesis_btn_download">Download Full Paper (PDF)</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="page-section">
+            <div class="max-w-5xl mx-auto text-center">
+                <h2 class="text-5xl font-bold text-white" data-lang-key="projects_title">Projects</h2>
+                <p class="mt-4 text-lg text-gray-400" data-lang-key="projects_intro">Anri is actively involved in a variety of artistic, pedagogical, and community-focused projects.</p>
+
+                <div class="mt-12 space-y-12 text-left">
+                    <div>
+                        <h3 class="text-3xl font-bold text-gray-200" data-lang-key="projects_artistic_title">Artistic Projects & Recordings</h3>
+                        <div class="mt-6 grid md:grid-cols-2 gap-8">
+                            <div class="border-t-2 border-white pt-4">
+                                <h4 class="text-xl font-semibold text-white" data-lang-key="projects_artistic_1_title">Transcription of J.S. Bach's Ciaccona</h4>
+                                <p class="text-sm text-gray-500" data-lang-key="projects_artistic_1_subtitle">Performance project at Kunstenzoo, Antwerp, 2023.</p>
+                            </div>
+                            <div class="border-t-2 border-white pt-4">
+                                <h4 class="text-xl font-semibold text-white" data-lang-key="projects_artistic_2_title">Recording of Tansman's Cavatina Suite</h4>
+                                <p class="text-sm text-gray-500" data-lang-key="projects_artistic_2_subtitle">In collaboration with Museum Vleeshuis, 2021.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-3xl font-bold text-gray-200" data-lang-key="projects_community_title">Pedagogical & Community Projects</h3>
+                        <div class="mt-6 grid md:grid-cols-3 gap-8">
+                             <div class="border-t-2 border-white pt-4">
+                                <h4 class="text-xl font-semibold text-white" data-lang-key="projects_community_1_title">Travelling Culture</h4>
+                                <p class="text-sm text-gray-500" data-lang-key="projects_community_1_subtitle">With the Permeke Library.</p>
+                                <p class="mt-2 text-gray-400 italic" data-lang-key="projects_community_1_desc">A captivating musical narrative about the popular traditions of Spain, Greece, and the South of France. We'll take you to different regions to discover their rich and diverse musical heritage, bridge cultures, and share the unique stories they hold.</p>
+                            </div>
+                            <div class="border-t-2 border-white pt-4">
+                                <h4 class="text-xl font-semibold text-white" data-lang-key="projects_community_2_title">Thousand Faces of Autism</h4>
+                                <p class="text-sm text-gray-500" data-lang-key="projects_community_2_subtitle">With the Permeke Library.</p>
+                                <p class="mt-2 text-gray-400 italic" data-lang-key="projects_community_2_desc">Indeed, we see this world as it is. Or perhaps those living with ASD see it better? A project that brings you closer to the world of autism through creative reflections with music for guitar, harpsichord, and expressive dance!</p>
+                            </div>
+                             <div class="border-t-2 border-white pt-4">
+                                <h4 class="text-xl font-semibold text-white" data-lang-key="projects_community_3_title">Speel, Beweeg, Creëer</h4>
+                                <p class="text-sm text-gray-500" data-lang-key="projects_community_3_subtitle">With the Mortsel Academy.</p>
+                                <p class="mt-2 text-gray-400 italic" data-lang-key="projects_community_3_desc">In these workshops, students were encouraged in a fun way to make creative music together in a group (no sheet music required and little prior knowledge required) and to train music-related cognitive skills such as coordination, sense of rhythm, and musicality.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="page-section">
+             <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-5xl font-bold text-white" data-lang-key="contact_title">Get in Touch</h2>
+                <p class="mt-4 text-lg text-gray-400 max-w-lg mx-auto" data-lang-key="contact_intro">For concert bookings, lesson inquiries, or collaboration proposals, please feel free to reach out.</p>
+
+                <form action="#" method="POST" class="mt-12 max-w-xl mx-auto text-left space-y-6">
+                    <div>
+                        <label for="name" class="sr-only" data-lang-key="contact_form_name">Name</label>
+                        <input type="text" name="name" id="name" autocomplete="name" class="form-input block w-full rounded-md py-3 px-4" placeholder="Name">
+                    </div>
+                    <div>
+                        <label for="email" class="sr-only" data-lang-key="contact_form_email">Email</label>
+                        <input type="email" name="email" id="email" autocomplete="email" class="form-input block w-full rounded-md py-3 px-4" placeholder="Email Address">
+                    </div>
+                     <div>
+                        <label for="subject" class="sr-only" data-lang-key="contact_form_subject">Subject</label>
+                        <input type="text" name="subject" id="subject" class="form-input block w-full rounded-md py-3 px-4" placeholder="Subject">
+                    </div>
+                    <div>
+                        <label for="message" class="sr-only" data-lang-key="contact_form_message">Message</label>
+                        <textarea id="message" name="message" rows="4" class="form-input block w-full rounded-md py-3 px-4" placeholder="Your message..."></textarea>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="inline-block px-10 py-4 rounded-full font-semibold btn-primary" data-lang-key="contact_form_send">Send Message</button>
+                    </div>
+                </form>
+
+                <div class="mt-12 pt-8 border-t border-gray-800 space-y-4">
+                    <p class="text-xl text-gray-200">
+                        <strong>Email:</strong> <a href="mailto:anriclassicalguitar@gmail.com" class="text-white hover:underline">anriclassicalguitar@gmail.com</a>
+                    </p>
+                    <p class="text-xl text-gray-200">
+                        <strong data-lang-key="contact_phone">Phone:</strong> <a href="tel:+32486140320" class="text-white hover:underline">+32 486 140 320</a>
+                    </p>
+                    <p class="text-xl text-gray-200">
+                        <strong>VAT:</strong> <span class="text-gray-400">BE1026415495</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black">
+        <div class="container mx-auto px-6 py-8">
+             <div class="flex justify-center space-x-6">
+                <a href="https://www.youtube.com/@anri200001" target="_blank" class="text-gray-500 hover:text-white transition-colors">
+                    <svg class="w-7 h-7" role="img" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><title>YouTube</title><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                </a>
+                <a href="https://www.linkedin.com/in/anri-erikanov-007603231/" target="_blank" class="text-gray-500 hover:text-white transition-colors">
+                    <svg class="w-7 h-7" role="img" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><title>LinkedIn</title><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
+                </a>
+                <a href="https://www.instagram.com/anri.eri/" target="_blank" class="text-gray-500 hover:text-white transition-colors">
+                    <svg class="w-7 h-7" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor">
+                        <title>Instagram</title>
+                        <path d="M256,49.471c67.266,0,75.233.257,101.8,1.469,24.562,1.121,37.9,5.224,46.778,8.674a78.052,78.052,0,0,1,28.966,18.845,78.052,78.052,0,0,1,18.845,28.966c3.45,8.877,7.554,22.216,8.674,46.778,1.212,26.565,1.469,34.532,1.469,101.8s-0.257,75.233-1.469,101.8c-1.121,24.562-5.225,37.9-8.674,46.778a83.427,83.427,0,0,1-47.811,47.811c-8.877,3.45-22.216,7.554-46.778,8.674-26.56,1.212-34.527,1.469-101.8,1.469s-75.237-.257-101.8-1.469c-24.562-1.121-37.9-5.225-46.778-8.674a78.051,78.051,0,0,1-28.966-18.845,78.053,78.053,0,0,1-18.845-28.966c-3.45-8.877-7.554-22.216-8.674-46.778-1.212-26.564-1.469-34.532-1.469-101.8s0.257-75.233,1.469-101.8c1.121-24.562,5.224-37.9,8.674-46.778A78.052,78.052,0,0,1,78.458,78.458a78.053,78.053,0,0,1,28.966-18.845c8.877-3.45,22.216-7.554,46.778-8.674,26.565-1.212,34.532-1.469,101.8-1.469m0-45.391c-68.418,0-77,.29-103.866,1.516-26.815,1.224-45.127,5.482-61.151,11.71a123.488,123.488,0,0,0-44.62,29.057A123.488,123.488,0,0,0,17.3,90.982C11.077,107.007,6.819,125.319,5.6,152.134,4.369,179,4.079,187.582,4.079,256S4.369,333,5.6,359.866c1.224,26.815,5.482,45.127,11.71,61.151a123.489,123.489,0,0,0,29.057,44.62,123.486,123.486,0,0,0,44.62,29.057c16.025,6.228,34.337,10.486,61.151,11.71,26.87,1.226,35.449,1.516,103.866,1.516s77-.29,103.866-1.516c26.815-1.224,45.127-5.482,61.151-11.71a128.817,128.817,0,0,0,73.677-73.677c6.228-16.025,10.486-34.337,11.71-61.151,1.226-26.87,1.516-35.449,1.516-103.866s-0.29-77-1.516-103.866c-1.224-26.815-5.482-45.127-11.71-61.151a123.486,123.486,0,0,0-29.057-44.62A123.487,123.487,0,0,0,421.018,17.3C404.993,11.077,386.681,6.819,359.866,5.6,333,4.369,324.418,4.079,256,4.079h0Z"/>
+                        <path d="M256,126.635A129.365,129.365,0,1,0,385.365,256,129.365,129.365,0,0,0,256,126.635Zm0,213.338A83.973,83.973,0,1,1,339.974,256,83.974,83.974,0,0,1,256,339.973Z"/>
+                        <circle cx="390.476" cy="121.524" r="30.23"/>
+                    </svg>
+                </a>
+                <a href="https://www.facebook.com/anri.erikanov/" target="_blank" class="text-gray-500 hover:text-white transition-colors">
+                    <svg class="w-7 h-7" role="img" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><title>Facebook</title><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+            </div>
+            <div class="mt-8 pt-6 border-t border-gray-800 text-center text-gray-500 text-sm">
+                <p>&copy; <span id="year"></span> Anri Erikanov. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- DATA FOR BILINGUAL CONTENT ---
+            const content = {
+                en: {
+                    // Navigation
+                    nav_home: "Home",
+                    nav_about: "About",
+                    nav_concerts: "Concerts",
+                    nav_teaching: "Teaching",
+                    nav_research: "Research",
+                    nav_projects: "Projects",
+                    nav_contact: "Contact",
+                    // Home Page
+                    home_name: "Anri Erikanov",
+                    home_subtitle: "Classical Guitarist | Researcher | Teacher",
+                    home_btn_concerts: "Book a Concert",
+                    home_btn_lessons: "Request a Lesson",
+                    // About Page
+                    about_title: "About Anri",
+                    about_p1: "Born in Antwerp, Anri Erikanov is a classical guitarist whose artistic identity is built on the synergy between performance, research, and teaching. His repertoire is shaped by influences from around the world, performing his own transcriptions of J.S. Bach alongside the modern sounds of Ginastera and the Armenian folk music of Komitas.",
+                    about_p2: "In 2024, his talent was recognized with the 'Oranjebeurs', a prize awarded by the Dutch Consulate. He has given solo and chamber music concerts at renowned venues such as Amuz, DE SINGEL, and the Liszt Academy. His performances are celebrated for their virtuosity, thematic coherence, and stylistic versatility, always grounded in a solid research foundation.",
+                    // Philosophy Page
+                    philosophy_text: `"My philosophy as an artist, pedagogue, and researcher is rooted in the balance between these three roles. I strongly believe in the synergy where each one reinforces the others. As an <strong>artist</strong>, my interest in a piece of music is sparked. As a <strong>researcher</strong>, I immerse myself in its history and meaning. And as a <strong>pedagogue</strong>, I enter into a dialogue, sharing this deep understanding with students and audiences alike."`,
+                    // Media Page
+                    media_title: "Media",
+                    media_subtitle: "Listen & Watch",
+                    media_video_title: "A. Tansman: Cavatina Suite",
+                    // Concerts Page
+                    concerts_title: "Concerts",
+                    concerts_intro: "Experience the virtuosity, thematic coherence, and stylistic versatility of Anri Erikanov in a live setting.",
+                    concerts_upcoming_title: "Upcoming Performances",
+                    concerts_upcoming_none: "There are currently no upcoming events scheduled. Please check back soon!",
+                    concerts_past_title: "Selected Past Performances",
+                    concerts_season_6_title: "Season 6 (2024-2025)",
+                    concerts_season_6_venue_1: "Gravenhof – Stad Antwerpen",
+                    concerts_season_5_title: "Season 5 (2023-2024)",
+                    concerts_season_5_venue_1: "Nederlands Generaal Consulaat",
+                    concerts_season_5_venue_2: "Permeke – Stad Antwerpen",
+                    concerts_season_4_title: "Season 4 (2022-2023)",
+                    concerts_season_4_venue_1: "Deutsche-Armenische Musikgesellschaft",
+                    concerts_season_3_title: "Season 3 (2021-2022)",
+                    concerts_season_3_venue_1: "Hungarian House of Music",
+                    concerts_season_3_venue_2: "Franz Liszt Academy",
+                    concerts_season_2_title: "Season 2 (2020-2021)",
+                    concerts_season_2_venue_1: "deSingel, Small Hall",
+                    concerts_season_2_venue_2: "Academie Lier",
+                    concerts_season_1_title: "Season 1 (2019-2020)",
+                    concerts_season_1_venue_1: "Het Paleis",
+                    concerts_season_1_venue_2: "AMUZ",
+                    // Teaching Page
+                    teaching_title: "Study With Anri",
+                    teaching_intro: "Whether you are picking up the guitar for the first time or are an advanced musician, Anri offers personalized instruction tailored to your unique goals.",
+                    teaching_offer_title: "What I Offer",
+                    teaching_offer_1_title: "Private Lessons for All Levels",
+                    teaching_offer_1_desc: "Welcoming students from absolute beginners to advanced players seeking to refine their artistry.",
+                    teaching_offer_2_title: "Conservatoire & Exam Preparation",
+                    teaching_offer_2_desc: "Specialized coaching for students preparing for conservatoire entrance auditions and graded examinations.",
+                    teaching_offer_3_title: "Flexible Lesson Formats",
+                    teaching_offer_3_desc: "While in-person lessons in Antwerp are preferred, online lessons can be arranged.",
+                    teaching_cta_btn: "Request Your First Lesson",
+                    // Research Page
+                    research_title: "Research",
+                    research_intro: "Anri is dedicated to musicological research that informs and enriches his artistic practice, focusing on historical performance and the art of transcription.",
+                    research_thesis_title: "Master's Thesis: J.S. Bach's BWV 1004",
+                    research_thesis_abstract_text: "This master's paper presents a systematic approach to transcribing and interpreting the Violin Partita in D minor for the classical guitar. The research explores how a historically informed performance can be achieved by synthesizing the influence of French and Italian styles, the principles of musical rhetoric, and a bass-oriented understanding of the harmony.",
+                    research_thesis_btn_download: "Download Full Paper (PDF)",
+                    // Projects Page
+                    projects_title: "Projects",
+                    projects_intro: "Anri is actively involved in a variety of artistic, pedagogical, and community-focused projects.",
+                    projects_artistic_title: "Artistic Projects & Recordings",
+                    projects_artistic_1_title: "Transcription of J.S. Bach's Ciaccona",
+                    projects_artistic_1_subtitle: "Performance project at Kunstenzoo, Antwerp, 2023.",
+                    projects_artistic_2_title: "Recording of Tansman's Cavatina Suite",
+                    projects_artistic_2_subtitle: "In collaboration with Museum Vleeshuis, 2021.",
+                    projects_community_title: "Pedagogical & Community Projects",
+                    projects_community_1_title: "Travelling Culture",
+                    projects_community_1_subtitle: "With the Permeke Library.",
+                    projects_community_1_desc: "A captivating musical narrative about the popular traditions of Spain, Greece, and the South of France. We'll take you to different regions to discover their rich and diverse musical heritage, bridge cultures, and share the unique stories they hold.",
+                    projects_community_2_title: "Thousand Faces of Autism",
+                    projects_community_2_subtitle: "With the Permeke Library.",
+                    projects_community_2_desc: "Indeed, we see this world as it is. Or perhaps those living with ASD see it better? A project that brings you closer to the world of autism through creative reflections with music for guitar, harpsichord, and expressive dance!",
+                    projects_community_3_title: "Speel, Beweeg, Creëer",
+                    projects_community_3_subtitle: "With the Mortsel Academy.",
+                    projects_community_3_desc: "In these workshops, students were encouraged in a fun way to make creative music together in a group (no sheet music required and little prior knowledge required) and to train music-related cognitive skills such as coordination, sense of rhythm, and musicality.",
+                    // Contact Page
+                    contact_title: "Get in Touch",
+                    contact_intro: "For concert bookings, lesson inquiries, or collaboration proposals, please feel free to reach out.",
+                    contact_phone: "Phone:",
+                    contact_form_name: "Name",
+                    contact_form_email: "Email",
+                    contact_form_subject: "Subject",
+                    contact_form_message: "Message",
+                    contact_form_send: "Send Message",
+                },
+                nl: {
+                    // Navigation
+                    nav_home: "Home",
+                    nav_about: "Over",
+                    nav_media: "Media",
+                    nav_concerts: "Concerten",
+                    nav_teaching: "Lesgeven",
+                    nav_research: "Onderzoek",
+                    nav_projects: "Projecten",
+                    nav_contact: "Contact",
+                    // Home Page
+                    home_name: "Anri Erikanov",
+                    home_subtitle: "Klassiek Gitarist | Onderzoeker | Docent",
+                    home_btn_concerts: "Boek een Concert",
+                    home_btn_lessons: "Vraag een Les aan",
+                    // About Page (Over Pagina)
+                    about_title: "Over Anri",
+                    about_p1: "Geboren in Antwerpen, is Anri Erikanov een klassiek gitarist wiens artistieke identiteit is gebouwd op de synergie tussen uitvoering, onderzoek en onderwijs. Zijn repertoire wordt gevormd door invloeden van over de hele wereld, waarbij hij zijn eigen transcripties van J.S. Bach uitvoert naast de moderne klanken van Ginastera en de Armeense volksmuziek van Komitas.",
+                    about_p2: "In 2024 werd zijn talent erkend met de 'Oranjebeurs', een prijs uitgereikt door het Nederlandse Consulaat. Hij gaf solo- en kamermuziekconcerten op gerenommeerde locaties zoals Amuz, DE SINGEL en de Liszt Academie. Zijn optredens worden geroemd om hun virtuositeit, thematische samenhang en stilistische veelzijdigheid, altijd geworteld in een solide onderzoeksbasis.",
+                    // Philosophy Page
+                    philosophy_text: `"Mijn filosofie als artiest, pedagoog en onderzoeker is geworteld in de balans tussen deze drie rollen, omdat ze elkaar versterken. Ik geloof sterk in de synergie. Als <strong class='text-white'>artiest</strong> wordt mijn interesse in bepaalde muziek gewekt, als <strong class='text-white'>onderzoeker</strong> verdiep ik mij in die muziek, en als <strong class='text-white'>pedagoog</strong> ga ik hierover het liefst in dialoog aan."`,
+                    // Media Page
+                    media_title: "Media",
+                    media_subtitle: "Luister & Kijk",
+                    media_video_title: "A. Tansman: Cavatina Suite",
+                    // Concerts Page
+                    concerts_title: "Concerten",
+                    concerts_intro: "Ervaar de virtuositeit, thematische samenhang en stilistische veelzijdigheid van Anri Erikanov live.",
+                    concerts_upcoming_title: "Toekomstige Concerten",
+                    concerts_upcoming_none: "Er zijn momenteel geen toekomstige evenementen gepland. Kom snel terug voor updates!",
+                    concerts_past_title: "Selectie van Eerdere Optredens",
+                    concerts_season_6_title: "Seizoen 6 (2024-2025)",
+                    concerts_season_6_venue_1: "Gravenhof – Stad Antwerpen",
+                    concerts_season_5_title: "Seizoen 5 (2023-2024)",
+                    concerts_season_5_venue_1: "Nederlands Generaal Consulaat",
+                    concerts_season_5_venue_2: "Permeke – Stad Antwerpen",
+                    concerts_season_4_title: "Seizoen 4 (2022-2023)",
+                    concerts_season_4_venue_1: "Deutsche-Armenische Musikgesellschaft",
+                    concerts_season_3_title: "Seizoen 3 (2021-2022)",
+                    concerts_season_3_venue_1: "Hungarian House of Music",
+                    concerts_season_3_venue_2: "Franz Liszt Academy",
+                    concerts_season_2_title: "Seizoen 2 (2020-2021)",
+                    concerts_season_2_venue_1: "deSingel, Kleine Zaal",
+                    concerts_season_2_venue_2: "Academie Lier",
+                    concerts_season_1_title: "Seizoen 1 (2019-2020)",
+                    concerts_season_1_venue_1: "Het Paleis",
+                    concerts_season_1_venue_2: "AMUZ",
+                    // Teaching Page
+                    teaching_title: "Studeer bij Anri",
+                    teaching_intro: "Of u nu voor het eerst een gitaar oppakt of een gevorderde muzikant bent, Anri biedt gepersonaliseerde lessen die zijn afgestemd op uw unieke doelen.",
+                    teaching_offer_title: "Mijn Aanbod",
+                    teaching_offer_1_title: "Privéles voor Alle Niveaus",
+                    teaching_offer_1_desc: "Studenten van alle niveaus zijn welkom, van absolute beginners tot gevorderde spelers die hun kunstenaarschap willen verfijnen.",
+                    teaching_offer_2_title: "Voorbereiding op Examens & Conservatorium",
+                    teaching_offer_2_desc: "Gespecialiseerde coaching voor studenten die zich voorbereiden op toelatingsexamens.",
+                    teaching_offer_3_title: "Flexibele Formules",
+                    teaching_offer_3_desc: "Hoewel lessen in Antwerpen de voorkeur hebben, kunnen online lessen worden geregeld.",
+                    teaching_cta_btn: "Vraag uw Eerste Les aan",
+                    // Research Page
+                    research_title: "Onderzoek",
+                    research_intro: "Anri wijdt zich aan musicologisch onderzoek dat zijn artistieke praktijk voedt, met een focus op historische uitvoeringspraktijk en de kunst van transcriptie.",
+                    research_thesis_title: "Masterproef: J.S. Bach's BWV 1004",
+                    research_thesis_abstract_text: "Deze masterproef presenteert een systematische benadering voor de transcriptie en interpretatie van de Vioolpartita in d-klein voor de klassieke gitaar. Het onderzoek verkent hoe een historisch geïnformeerde uitvoering kan worden gerealiseerd door de invloed van Franse en Italiaanse stijlen, de principes van muzikale retoriek en een bas-georiënteerd begrip van de harmonie te synthetiseren.",
+                    research_thesis_btn_download: "Download Volledige Paper (PDF)",
+                    // Projects Page
+                    projects_title: "Projecten",
+                    projects_intro: "Anri is actief betrokken bij diverse artistieke, pedagogische en gemeenschapsgerichte projecten.",
+                    projects_artistic_title: "Artistieke Projecten & Opnames",
+                    projects_artistic_1_title: "Transcriptie van J.S. Bach's Ciaccona",
+                    projects_artistic_1_subtitle: "Uitvoeringsproject in de Kunstenzoo, Antwerpen, 2023.",
+                    projects_artistic_2_title: "Opname van Tansman's Cavatina Suite",
+                    projects_artistic_2_subtitle: "In samenwerking met Museum Vleeshuis, 2021.",
+                    projects_community_title: "Pedagogische & Gemeenschapsprojecten",
+                    projects_community_1_title: "Travelling Culture",
+                    projects_community_1_subtitle: "Met bibliotheek Permeke.",
+                    projects_community_1_desc: "Een meeslepende muzikale vertelling over de populaire tradities van Spanje, Griekenland en Zuid-Frankrijk. We nemen je mee naar verschillende regio's om het rijke en diverse muzikale erfgoed te ontdekken, culturen te overbruggen en de unieke verhalen die erin bewaard worden te delen.",
+                    projects_community_2_title: "Thousand Faces of Autism",
+                    projects_community_2_subtitle: "Met bibliotheek Permeke.",
+                    projects_community_2_desc: "Inderdaad, we zien deze wereld zoals hij is. Of misschien zien degenen die leven met ASS hem beter? Een project dat je dichter bij de wereld van autisme brengt door middel van creatieve reflecties met muziek voor gitaar, klavecimbel en expressieve dans!",
+                    projects_community_3_title: "Speel, Beweeg, Creëer",
+                    projects_community_3_subtitle: "Met Academie Mortsel.",
+                    projects_community_3_desc: "In deze workshops werdt er op een leuke manier gestimuleerd om in groepsverband samen creatief muziek te maken (geen noten lezen en weinig voorkennis nodig) en muziekgerelateerde cognitieve vaardigheden zoals coördinatie, gevoel voor ritme en muzikaliteit te trainen.",
+                    // Contact Page
+                    contact_title: "Neem Contact Op",
+                    contact_intro: "Voor concertboekingen, lesaanvragen of voorstellen tot samenwerking, kunt u gerust contact opnemen.",
+                    contact_phone: "Telefoon:",
+                    contact_form_name: "Naam",
+                    contact_form_email: "E-mail",
+                    contact_form_subject: "Onderwerp",
+                    contact_form_message: "Bericht",
+                    contact_form_send: "Bericht verzenden",
+                }
+            };
+
+            // --- VARIABLES ---
+            let currentLang = 'en';
+            const navLinks = document.querySelectorAll('.nav-link');
+            const langButtons = {
+                en: [document.getElementById('lang-en'), document.getElementById('lang-en-mobile')],
+                nl: [document.getElementById('lang-nl'), document.getElementById('lang-nl-mobile')]
+            };
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            // --- FUNCTIONS ---
+
+            function setLanguage(lang) {
+                if (lang !== currentLang) {
+                    currentLang = lang;
+                    document.documentElement.lang = lang;
+                    document.querySelectorAll('[data-lang-key]').forEach(el => {
+                        const key = el.getAttribute('data-lang-key');
+                        if (content[lang] && content[lang][key]) {
+                            el.innerHTML = content[lang][key];
+                        } else if (content['en'][key]) { // Fallback to English
+                            el.innerHTML = content['en'][key];
+                        }
+                    });
+                    updateLangButtons();
+                }
+            }
+
+            function updateLangButtons() {
+                const activeLang = currentLang;
+                const inactiveLang = (currentLang === 'en') ? 'nl' : 'en';
+
+                langButtons[activeLang].forEach(btn => {
+                    btn.classList.add('font-semibold', 'text-white');
+                    btn.classList.remove('text-gray-400');
+                });
+                langButtons[inactiveLang].forEach(btn => {
+                    btn.classList.remove('font-semibold', 'text-white');
+                    btn.classList.add('text-gray-400');
+                });
+            }
+
+            function handleNavigation(e) {
+                const targetId = e.currentTarget.getAttribute('href');
+                if (targetId.startsWith('#')) {
+                    e.preventDefault();
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+                mobileMenu.classList.add('hidden');
+            }
+
+            // --- INITIALIZATION & EVENT LISTENERS ---
+            document.getElementById('year').textContent = new Date().getFullYear();
+            document.querySelectorAll('a[data-nav]').forEach(link => {
+                link.addEventListener('click', handleNavigation);
+            });
+
+            langButtons.en.forEach(btn => btn.addEventListener('click', () => setLanguage('en')));
+            langButtons.nl.forEach(btn => btn.addEventListener('click', () => setLanguage('nl')));
+
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.page-section').forEach(section => {
+                 observer.observe(section);
+            });
+
+            const navObserver = new IntersectionObserver((entries) => {
+                 entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                         navLinks.forEach(link => {
+                            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+                        });
+                    }
+                });
+            }, { rootMargin: "-50% 0px -50% 0px" });
+
+            document.querySelectorAll('section').forEach(section => {
+                 navObserver.observe(section);
+            });
+
+            setLanguage('en');
+
+            // --- Script for random color button sweep ---
+            const buttons = document.querySelectorAll('.btn-primary, .btn-secondary');
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', () => {
+                    const hue1 = Math.floor(Math.random() * 360);
+                    const hue2 = (hue1 + Math.floor(Math.random() * 120) + 60) % 360; // Ensure second color is different
+                    const color1 = `hsla(${hue1}, 100%, 70%, 0.5)`;
+                    const color2 = `hsla(${hue2}, 100%, 70%, 0.5)`;
+                    button.style.setProperty('--glow-color1', color1);
+                    button.style.setProperty('--glow-color2', color2);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
